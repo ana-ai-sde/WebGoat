@@ -1,0 +1,30 @@
+Security Fix Summary - CVE-2017-18640: SnakeYAML Billion Laughs Attack
+========================================================================
+
+Vulnerability: CVE-2017-18640
+Severity: HIGH
+Component: snakeyaml
+Installed Version: 1.17
+Fixed Version: 1.26
+
+Description:
+The Alias feature in SnakeYAML before 1.26 allows entity expansion during a 
+load operation (Billion laughs attack), a related issue to CVE-2003-1564.
+
+Fix Applied:
+-------------
+File Modified: pom.xml
+
+Changes:
+1. Added snakeyaml.version property with value 1.26 in the properties section
+2. Added explicit SnakeYAML dependency declaration in dependencyManagement section 
+   to override the vulnerable transitive dependency from Spring Boot
+
+Technical Details:
+- SnakeYAML was being pulled in as a transitive dependency from Spring Boot
+- By explicitly declaring version 1.26 in dependencyManagement, Maven will use 
+  this version instead of the vulnerable 1.17 version
+- This fix prevents the Billion Laughs attack vulnerability by upgrading to 
+  a version that includes protections against entity expansion attacks
+
+Status: Fixed and ready for PR creation
